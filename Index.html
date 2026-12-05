@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAFIX | CINEMA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --red: #e50914;
+    --muted: #aaa;
+}
+
+/* HEADER */
+
+header {
+    height: 70px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #090909;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    font-size: 25px;
+    border: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 55px 7%;
+    background:
+    linear-gradient(90deg, #090909 5%, rgba(9,9,9,.85) 40%, rgba(9,9,9,.1)),
+    linear-gradient(0deg, #090909, transparent 65%),
+    url("https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.08;
+    margin-bottom: 17px;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: var(--red);
+    color: white;
+}
+
+.secondary {
+    background: #292929;
+    color: white;
+    margin-left: 8px;
+}
+
+/* SEARCH */
+
+.search-area {
+    padding: 25px 5% 10px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 15px;
+    background: #171717;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-area input:focus {
+    border-color: var(--red);
+}
+
+/* FILTERS */
+
+.filters {
+    padding: 15px 5%;
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+}
+
+.filter {
+    background: #202020;
+    color: #ccc;
+    border: 1px solid #333;
+    padding: 9px 17px;
+    border-radius: 30px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+
+/* MOVIES */
+
+.section {
+    padding: 25px 5%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading span {
+    color: var(--red);
+    font-size: 12px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.movie-card {
+    background: #171717;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #000;
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg,#292929,#111);
+}
+
+.movie-card h3 {
+    font-size: 13px;
+    padding: 10px 9px 4px;
+}
+
+.movie-card p {
+    color: #aaa;
+    font-size: 11px;
+    padding: 0 9px 11px;
+}
+
+.rating {
+    color: #ffc107 !important;
+}
+
+/* EMPTY SEARCH */
+
+.empty {
+    color: #aaa;
+    padding: 30px 0;
+}
+
+/* DETAIL MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    z-index: 50;
+    display: none;
+    overflow-y: auto;
+    padding: 25px 12px;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #171717;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+}
+
+.modal-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: #222;
+}
+
+.modal-info {
+    padding: 23px;
+}
+
+.modal-info h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.modal-info p {
+    color: #bbb;
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    min-width: 130px;
+}
+
+.close {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    background: #111;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111;
+    padding: 40px 5%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer span {
+    color: var(--red);
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    margin: 8px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    header {
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 35px 6%;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .section {
+        padding: 22px 5%;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAFIX<span>|</span>CINEMA</div>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#catalogue" onclick="setCategory('Movie')">Movies</a>
+        <a href="#catalogue" onclick="setCategory('Series')">Series</a>
+        <a href="#catalogue" onclick="setCategory('Anime')">Anime</a>
+        <a href="#catalogue" onclick="setCategory('Documentary')">Documentaries</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-label">WELCOME TO GRAFIX CINEMA</div>
+
+        <h1>Your World of Entertainment.</h1>
+
+        <p>
+            Discover incredible movies, trending series,
+            anime and documentaries. Your entertainment
+            destination starts here.
+        </p>
+
+        <button class="btn primary" onclick="explore()">
+            Explore Catalogue
+        </button>
+
+        <button class="btn secondary" onclick="randomMovie()">
+            Surprise Me
+        </button>
+    </div>
+</section>
+
+<div class="search-area">
+    <input
+        type="search"
+        id="search"
+        placeholder="Search movies, series, anime..."
+        oninput="renderMovies()"
+    >
+</div>
+
+<div class="filters" id="filters">
+    <button class="filter active" onclick="setCategory('All',this)">All</button>
+    <button class="filter" onclick="setCategory('Movie',this)">Movies</button>
+    <button class="filter" onclick="setCategory('Series',this)">Series</button>
+    <button class="filter" onclick="setCategory('Anime',this)">Anime</button>
+    <button class="filter" onclick="setCategory('Documentary',this)">Documentaries</button>
+</div>
+
+<main id="catalogue">
+
+    <section class="section">
+        <div class="section-heading">
+            <h2 id="catalogueTitle">Explore Entertainment</h2>
+            <span>GRAFIX PICKS</span>
+        </div>
+
+        <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+</main>
+
+<!-- MOVIE DETAILS -->
+
+<div class="modal" id="movieModal" onclick="outsideClose(event)">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <img class="modal-image" id="detailImage" src="" alt="">
+
+        <div class="modal-info">
+            <h2 id="detailTitle"></h2>
+
+            <div id="detailMeta" class="rating"></div>
+
+            <p id="detailDescription"></p>
+
+            <div class="modal-actions">
+
+                <button class="btn primary" onclick="watchMovie()">
+                    ▶ WATCH NOW
+                </button>
+
+                <button class="btn secondary" onclick="downloadMovie()">
+                    ↓ DOWNLOAD
+                </button>
+
+            </div>
+
+            <p id="availabilityNote"></p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <h2>GRAFIX<span>|</span>CINEMA</h2>
+    <p>Your world. Your movies. Your entertainment.</p>
+    <p>Movies · Series · Anime · Documentaries</p>
+    <p>© 2026 GRAFIX CINEMA</p>
+</footer>
+
+<script>
+
+const movies = [
+
+{
+title:"Inception",
+year:2010,
+genre:"Sci-Fi",
+rating:"8.8",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+description:"A skilled thief enters people's dreams to steal secrets. A mind-bending science fiction thriller."
+},
+
+{
+title:"Interstellar",
+year:2014,
+genre:"Adventure",
+rating:"8.7",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M.jpg",
+description:"A team of explorers travels beyond this galaxy to discover a future for humanity."
+},
+
+{
+title:"The Dark Knight",
+year:2008,
+genre:"Action",
+rating:"9.0",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+description:"Batman faces a dangerous criminal who brings chaos to Gotham City."
+},
+
+{
+title:"Dune",
+year:2021,
+genre:"Sci-Fi",
+rating:"8.0",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
+description:"A young heir faces his destiny on a mysterious desert planet."
+},
+
+{
+title:"Spider-Man: No Way Home",
+year:2021,
+genre:"Action",
+rating:"8.2",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+description:"Peter Parker faces unexpected visitors from other worlds."
+},
+
+{
+title:"Joker",
+year:2019,
+genre:"Drama",
+rating:"8.4",
+type:"Movie",
+poster:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+description:"A troubled comedian struggles to find his place in society."
+},
+
+{
+title:"Breaking Bad",
+year:2008,
+genre:"Crime",
+rating:"9.5",
+type:"Series",
+poster:"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
+description:"A chemistry teacher's life takes an unexpected turn in this acclaimed crime drama."
+},
+
+{
+title:"Stranger Things",
+year:2016,
+genre:"Sci-Fi",
+rating:"8.7",
+type:"Series",
+poster:"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfgn8AIqMGskD.jpg",
+description:"A group of friends discovers strange events in their small town."
+},
+
+{
+title:"Demon Slayer",
+year:2019,
+genre:"Action",
+rating:"8.6",
+type:"Anime",
+poster:"https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg",
+description:"A young swordsman fights demons while searching for a cure for his sister."
+},
+
+{
+title:"Attack on Titan",
+year:2013,
+genre:"Fantasy",
+rating:"9.1",
+type:"Anime",
+poster:"https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
+description:"Humanity struggles to survive in a world threatened by enormous creatures."
+},
+
+{
+title:"Our Planet",
+year:2019,
+genre:"Nature",
+rating:"9.3",
+type:"Documentary",
+poster:"https://image.tmdb.org/t/p/w500/9nY3W6V7uY7f9r8k6F5f8G4Y8hT.jpg",
+description:"Explore the natural world and the incredible wildlife that inhabits our planet."
+},
+
+{
+title:"The Social Dilemma",
+year:2020,
+genre:"Technology",
+rating:"7.6",
+type:"Documentary",
+poster:"https://image.tmdb.org/t/p/w500/j4oS4p8Y1F6Q8V7X5z9f3K2h1gA.jpg",
+description:"A documentary examining the influence of social media and digital technology."
+}
+
+];
+
+let currentCategory = "All";
+let selectedMovie = null;
+
+function renderMovies() {
+
+    const grid = document.getElementById("movieGrid");
+    const query = document.getElementById("search").value.toLowerCase();
+
+    const filtered = movies.filter(movie => {
+
+        const matchesCategory =
+            currentCategory === "All" ||
+            movie.type === currentCategory;
+
+        const matchesSearch =
+            movie.title.toLowerCase().includes(query) ||
+            movie.genre.toLowerCase().includes(query) ||
+            movie.type.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = '<p class="empty">No titles found. Try another search.</p>';
+        return;
+    }
+
+    filtered.forEach(movie => {
+
+        const card = document.createElement("div");
+
+        card.className = "movie-card";
+
+        const image = document.createElement("img");
+        image.src = movie.poster;
+        image.alt = movie.title;
+
+        image.onerror = function() {
+            this.removeAttribute("src");
+            this.alt = "Poster unavailable";
+        };
+
+        const title = document.createElement("h3");
+        title.textContent = movie.title;
+
+        const meta = document.createElement("p");
+        meta.textContent = movie.year + " · " + movie.type;
+
+        const rating = document.createElement("p");
+        rating.className = "rating";
+        rating.textContent = "★ " + movie.rating;
+
+        card.append(image,title,meta,rating);
+
+        card.onclick = () => showDetails(movie);
+
+        grid.appendChild(card);
+    });
+}
+
+function setCategory(category,button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".filter").forEach(btn => {
+            if(btn.textContent.toLowerCase() === category.toLowerCase() ||
+               (category === "All" && btn.textContent === "All")) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    document.getElementById("catalogueTitle").textContent =
+        category === "All" ? "Explore Entertainment" : category + " Collection";
+
+    renderMovies();
+}
+
+function showDetails(movie) {
+
+    selectedMovie = movie;
+
+    document.getElementById("detailTitle").textContent = movie.title;
+
+    document.getElementById("detailMeta").textContent =
+        "★ " + movie.rating + "  |  " + movie.year + "  |  " +
+        movie.genre + "  |  " + movie.type;
+
+    document.getElementById("detailDescription").textContent =
+        movie.description;
+
+    document.getElementById("detailImage").src = movie.poster;
+
+    document.getElementById("availabilityNote").textContent =
+        "Streaming and download availability depends on authorized providers.";
+
+    document.getElementById("movieModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("movieModal").classList.remove("show");
+}
+
+function outsideClose(event) {
+    if(event.target.id === "movieModal") {
+        closeModal();
+    }
+}
+
+function watchMovie() {
+
+    if(!selectedMovie) return;
+
+    const query = encodeURIComponent(selectedMovie.title);
+
+    window.open(
+        "https://www.justwatch.com/ng/search?q=" + query,
+        "_blank"
+    );
+}
+
+function downloadMovie() {
+
+    alert(
+        "No authorized download link has been added for this title yet. " +
+        "Downloads will be enabled when a licensed source is connected."
+    );
+}
+
+function explore() {
+    document.getElementById("catalogue").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function randomMovie() {
+
+    const movie = movies[Math.floor(Math.random() * movies.length)];
+
+    showDetails(movie);
+}
+
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("open");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("open");
+    });
+});
+
+renderMovies();
+
+</script>
+
+</body>
+</html>
